@@ -1,0 +1,31 @@
+{
+  "keyword only": {
+    "hit@1": 0.34,
+    "hit@5": 0.66,
+    "mrr": 0.46,
+    "ms": 1.4
+  },
+  "vector only": {
+    "hit@1": 0.68,
+    "hit@5": 0.82,
+    "mrr": 0.743,
+    "ms": 2.4
+  },
+  "both merged": {
+    "hit@1": 0.66,
+    "hit@5": 0.9,
+    "mrr": 0.758,
+    "ms": 4.8
+  },
+  "both + reranker": {
+    "hit@1": 0.64,
+    "hit@5": 0.9,
+    "mrr": 0.748,
+    "ms": 1373.1
+  },
+  "refusals": {
+    "off_topic": 12,
+    "refused": 8,
+    "wrongly_refused": 0
+  }
+}

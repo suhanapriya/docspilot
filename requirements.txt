@@ -1,0 +1,8 @@
+# Exact versions on purpose: a new release of any of these can break the app.
+# (tokenizers 1.0 removed functions we use, so "install the latest" would crash.)
+fastapi==0.168.4
+uvicorn==0.54.0
+numpy==2.5.3
+onnxruntime==1.29.0
+tokenizers==0.23.3
+httpx==0.29.0

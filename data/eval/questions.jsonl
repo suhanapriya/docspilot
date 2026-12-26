@@ -1,0 +1,62 @@
+{"question": "My React app on another port gets blocked by the browser when calling the API. How do I allow it?", "answers": {"tutorial/cors.md": ["Use `CORSMiddleware`", "Steps", "Wildcards"]}}
+{"question": "Can I use a star for allowed origins and still send cookies?", "answers": {"tutorial/cors.md": ["Wildcards", "Use `CORSMiddleware`"]}}
+{"question": "How do I send an email after returning the response?", "answers": {"tutorial/background-tasks.md": ["*"]}}
+{"question": "How do I make a query parameter optional?", "answers": {"tutorial/query-params.md": ["Optional parameters"]}}
+{"question": "How do I set a maximum length for a query string value?", "answers": {"tutorial/query-params-str-validations.md": ["Additional validation", "Use `Annotated` in the type for the `q` parameter", "Add `Query` to `Annotated` in the `q` parameter", "Import `Query` and `Annotated`", "Add more validations", "`Query` as the default value or in `Annotated`"]}}
+{"question": "How can the same query key appear several times in a URL and arrive as a list?", "answers": {"tutorial/query-params-str-validations.md": ["Query parameter list / multiple values", "Query parameter list / multiple values with defaults", "Using just `list`"]}}
+{"question": "The URL name has a dash which is not valid in Python, how do I receive it?", "answers": {"tutorial/query-params-str-validations.md": ["Alias parameters"]}}
+{"question": "How do I restrict a path parameter to numbers between 1 and 1000?", "answers": {"tutorial/path-params-numeric-validations.md": ["Number validations: greater than and less than or equal", "Number validations: greater than or equal"]}}
+{"question": "How do I limit a path parameter to a fixed set of allowed values?", "answers": {"tutorial/path-params.md": ["Predefined values", "Create an `Enum` class", "Declare a *path parameter*"]}}
+{"question": "Why does /users/me return the wrong route when I also have /users/{user_id}?", "answers": {"tutorial/path-params.md": ["Order matters"]}}
+{"question": "How do I capture a full file path like home/johndoe/file.txt inside the URL?", "answers": {"tutorial/path-params.md": ["Path parameters containing paths", "Path convertor", "OpenAPI support"]}}
+{"question": "How do I return a 404 when an item does not exist?", "answers": {"tutorial/handling-errors.md": ["Use `HTTPException`", "Raise an `HTTPException` in your code", "Import `HTTPException`", "The resulting response"]}}
+{"question": "How do I change the default error format for invalid requests?", "answers": {"tutorial/handling-errors.md": ["Override request validation exceptions", "Override the default exception handlers", "Use the `RequestValidationError` body"]}}
+{"question": "How do I hide the password field from the response?", "answers": {"tutorial/response-model.md": ["Add an output model", "Return the same input data", "`response_model` or Return Type", "Return Type and Data Filtering", "FastAPI Data Filtering"], "tutorial/extra-models.md": ["Multiple models", "Reduce duplication", "Extra Models"], "how-to/general.md": ["Filter Data - Security"]}}
+{"question": "How do I leave out fields that were never set from the response?", "answers": {"tutorial/response-model.md": ["Use the `response_model_exclude_unset` parameter", "Response Model encoding parameters"]}}
+{"question": "How do I update only some fields of a stored item?", "answers": {"tutorial/body-updates.md": ["Partial updates with `PATCH`", "Using Pydantic's `exclude_unset` parameter", "Using Pydantic's `update` parameter", "Partial updates recap"], "tutorial/sql-databases.md": ["Update a Hero with `HeroUpdate`"]}}
+{"question": "How do I accept an uploaded file without loading it all into memory?", "answers": {"tutorial/request-files.md": ["File Parameters with `UploadFile`", "`UploadFile`"]}}
+{"question": "How do I upload several files at once?", "answers": {"tutorial/request-files.md": ["Multiple File Uploads", "Multiple File Uploads with Additional Metadata"]}}
+{"question": "What package must I install to receive form data?", "answers": {"tutorial/request-forms.md": ["Form Data"], "tutorial/request-files.md": ["Request Files"], "tutorial/request-form-models.md": ["Form Models"], "tutorial/request-forms-and-files.md": ["Request Forms and Files"]}}
+{"question": "How do I split a large project into several files?", "answers": {"tutorial/bigger-applications.md": ["*"]}}
+{"question": "How do I put the same URL prefix on a group of routes?", "answers": {"tutorial/bigger-applications.md": ["Another module with `APIRouter`", "Include an `APIRouter` with a custom `prefix`, `tags`, `responses`, and `dependencies`", "Add some custom `tags`, `responses`, and `dependencies`", "Include the same router multiple times with different `prefix`"]}}
+{"question": "How do I share common parameters between many endpoints?", "answers": {"tutorial/dependencies/index.md": ["Create a dependency, or \"dependable\"", "First Steps", "Dependencies", "What is \"Dependency Injection\"", "Declare the dependency, in the \"dependant\"", "Share `Annotated` dependencies"]}}
+{"question": "How do I close a database session after the request ends?", "answers": {"tutorial/dependencies/dependencies-with-yield.md": ["A database dependency with `yield`", "Dependencies with yield", "A dependency with `yield` and `try`"], "tutorial/sql-databases.md": ["Create a Session Dependency"]}}
+{"question": "How do I run a check on every endpoint of the app?", "answers": {"tutorial/dependencies/global-dependencies.md": ["*"]}}
+{"question": "Is a dependency executed twice if two others need it in one request?", "answers": {"tutorial/dependencies/sub-dependencies.md": ["Using the same dependency multiple times"]}}
+{"question": "How do I run code at startup, like loading a machine learning model?", "answers": {"advanced/lifespan.md": ["*"]}}
+{"question": "How do I read configuration from environment variables with type checking?", "answers": {"advanced/settings.md": ["Pydantic `Settings`", "Create the `Settings` object", "Use the `settings`", "Types and validation", "Install `pydantic-settings`"]}}
+{"question": "How do I load values from a .env file?", "answers": {"advanced/settings.md": ["Reading a `.env` file", "The `.env` file", "Read settings from `.env`"]}}
+{"question": "How do I replace a real external service with a fake one in tests?", "answers": {"advanced/testing-dependencies.md": ["*"]}}
+{"question": "How do I write a test for an endpoint?", "answers": {"tutorial/testing.md": ["*"]}}
+{"question": "My test function is async, how do I call the app from it?", "answers": {"advanced/async-tests.md": ["*"]}}
+{"question": "Should I use def or async def for my endpoint?", "answers": {"async.md": ["In a hurry?", "Path operation functions", "Very Technical Details"]}}
+{"question": "How do I build a chat that keeps a connection open both ways?", "answers": {"advanced/websockets.md": ["*"]}}
+{"question": "What happens when a websocket client leaves?", "answers": {"advanced/websockets.md": ["Handling disconnections and multiple clients"]}}
+{"question": "How do I add a header to every response, such as processing time?", "answers": {"tutorial/middleware.md": ["Create a middleware", "Before and after the `response`", "Middleware"]}}
+{"question": "How do I compress responses?", "answers": {"advanced/middleware.md": ["`GZipMiddleware`"]}}
+{"question": "How do I force all traffic to use https?", "answers": {"advanced/middleware.md": ["`HTTPSRedirectMiddleware`"]}}
+{"question": "How do I set a cookie on the response?", "answers": {"advanced/response-cookies.md": ["*"]}}
+{"question": "How do I read a cookie sent by the browser?", "answers": {"tutorial/cookie-params.md": ["*"]}}
+{"question": "How do I return an HTML page?", "answers": {"advanced/custom-response.md": ["HTML Response", "`HTMLResponse`", "Return an `HTMLResponse` directly", "Return a `Response`", "Document in OpenAPI and override `Response`"], "advanced/templates.md": ["Using `Jinja2Templates`", "Writing templates", "Templates"]}}
+{"question": "How do I redirect the user to another address?", "answers": {"advanced/custom-response.md": ["`RedirectResponse`"]}}
+{"question": "How do I serve images and CSS files?", "answers": {"tutorial/static-files.md": ["*"], "advanced/templates.md": ["Templates and static files"]}}
+{"question": "How should passwords be stored safely?", "answers": {"tutorial/security/oauth2-jwt.md": ["Password hashing", "Why use password hashing", "Hash and verify the passwords", "Install `pwdlib`"], "tutorial/security/simple-oauth2.md": ["Password hashing", "Why use password hashing", "Check the password"]}}
+{"question": "How do I create a login token that expires?", "answers": {"tutorial/security/oauth2-jwt.md": ["Handle JWT tokens", "Update the `/token` *path operation*", "About JWT"]}}
+{"question": "How do I get the logged in user inside an endpoint?", "answers": {"tutorial/security/get-current-user.md": ["*"]}}
+{"question": "Why is comparing passwords with == unsafe?", "answers": {"advanced/security/http-basic-auth.md": ["Timing Attacks", "The time to answer helps the attackers", "A \"professional\" attack", "Fix it with `secrets.compare_digest()`", "Check the username"]}}
+{"question": "How do I write a Dockerfile for my API?", "answers": {"deployment/docker.md": ["Dockerfile", "Build a Docker Image for FastAPI", "Build a Docker Image with a Single-File FastAPI", "FastAPI in Containers - Docker", "Docker Image with `uv`"]}}
+{"question": "How do I use more than one CPU core in production?", "answers": {"deployment/server-workers.md": ["*"], "deployment/concepts.md": ["Multiple Processes - Workers", "Replication - Processes and Memory", "Worker Processes and Ports", "Examples of Replication Tools and Strategies"]}}
+{"question": "How do I turn off the docs page in production?", "answers": {"how-to/conditional-openapi.md": ["*"], "tutorial/metadata.md": ["Docs URLs", "OpenAPI URL"], "how-to/custom-docs-ui-assets.md": ["Disable the automatic docs", "Disable the automatic docs for static files"]}}
+{"question": "My app sits behind Nginx under a path like /api/v1 and the docs break. What do I set?", "answers": {"advanced/behind-a-proxy.md": ["Proxy with a stripped path prefix", "Providing the `root_path`", "Checking the current `root_path`", "About proxies with a stripped path prefix"]}}
+{"question": "How do I train a neural network in PyTorch?", "answers": {}}
+{"question": "What is the capital of France?", "answers": {}}
+{"question": "How do I create a Django admin page?", "answers": {}}
+{"question": "What is the price of an AWS EC2 instance?", "answers": {}}
+{"question": "How do I write a for loop in Rust?", "answers": {}}
+{"question": "Who won the cricket world cup in 2011?", "answers": {}}
+{"question": "How do I center a div with CSS flexbox?", "answers": {}}
+{"question": "How do I configure a Kubernetes ingress controller?", "answers": {}}
+{"question": "What is the recipe for masala dosa?", "answers": {}}
+{"question": "How do I use React hooks to manage state?", "answers": {}}
+{"question": "How do I set up a Kafka consumer group?", "answers": {}}
+{"question": "How do I create a Flask blueprint?", "answers": {}}

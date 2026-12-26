@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocsPilot: ask the FastAPI docs</title>
+<style>
+  :root { --ink:#17211f; --soft:#56635f; --line:#d5dedb; --bg:#f5f8f7; --card:#fff; --accent:#00695c; --on:#fff; --code:#eaf0ee; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#e6eeeb; --soft:#9fb0ab; --line:#30403b; --bg:#111917; --card:#19231f; --accent:#5fd0bd; --on:#0c1614; --code:#0e1614; } }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:40px 16px 64px; }
+  h1 { font-size:28px; line-height:1.2; margin:0 0 8px; }
+  p.lead { color:var(--soft); margin:0 0 24px; }
+  form { display:flex; gap:8px; }
+  input { flex:1; min-width:0; font:inherit; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:inherit; }
+  button { font:inherit; cursor:pointer; border-radius:8px; border:1px solid var(--line); background:var(--card); color:inherit; padding:8px 12px; text-align:left; }
+  form button { background:var(--accent); border-color:var(--accent); color:var(--on); font-weight:600; padding:12px 20px; }
+  button:disabled { opacity:.6; cursor:wait }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:2px }
+  #examples { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 32px; font-size:14px }
+  #answer { white-space:normal; overflow-wrap:anywhere }
+  pre { background:var(--code); padding:12px; border-radius:8px; overflow-x:auto; font-size:13.5px; line-height:1.5 }
+  code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.92em }
+  h2 { font-size:17px; margin:32px 0 8px }
+  details { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px; margin-bottom:8px }
+  summary { cursor:pointer; overflow-wrap:anywhere }
+  a { color:var(--accent) }
+  .note { color:var(--soft) }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ask the FastAPI docs</h1>
+  <p class="lead">Answers come only from the official documentation, with the sources shown.</p>
+  <form id="form">
+    <input id="question" aria-label="Your question" placeholder="How do I upload a file?" minlength="3" maxlength="300" required>
+    <button id="send">Ask</button>
+  </form>
+  <div id="examples"></div>
+  <div id="answer" aria-live="polite"></div>
+  <div id="sources"></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const EXAMPLES = ["How do I return a 404?", "Should I use def or async def?", "How do I store passwords safely?"];
+
+function el(tag, text, props = {}) {           // textContent, never innerHTML: no script injection
+  const node = Object.assign(document.createElement(tag), props);
+  if (text) node.textContent = text;
+  return node;
+}
+function inline(line, box) {                    // `code`, **bold** and [1] citations
+  for (const part of line.split(/(`[^`]+`|\*\*[^*]+\*\*|\[\d+\])/)) {
+    if (/^`.+`$/.test(part)) box.append(el("code", part.slice(1, -1)));
+    else if (/^\*\*.+\*\*$/.test(part)) box.append(el("strong", part.slice(2, -2)));
+    else if (/^\[\d+\]$/.test(part)) {
+      const n = part.slice(1, -1), link = el("a", part, { href: "#source-" + n });
+      link.onclick = () => { const s = $("source-" + n); if (s) s.open = true; };
+      box.append(link);
+    } else box.append(part);
+  }
+}
+function render(text, box) {
+  text.split(/```\w*\n([\s\S]*?)```/).forEach((part, i) => {
+    if (i % 2) { const pre = el("pre"); pre.append(el("code", part.trimEnd())); box.append(pre); return; }
+    for (const para of part.split(/\n{2,}/)) {
+      if (!para.trim()) continue;
+      const p = el("p");
+      para.trim().split("\n").forEach((line, n) => {
+        if (n) p.append(el("br"));
+        inline(line.replace(/^#+ /, "").replace(/^[*-] /, "• "), p);
+      });
+      box.append(p);
+    }
+  });
+}
+async function ask(question) {
+  $("question").value = question;
+  $("send").disabled = true;
+  $("sources").replaceChildren();
+  $("answer").replaceChildren(el("p", "Searching the docs…", { className: "note" }));
+  try {
+    const response = await fetch("/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question }) });
+    if (!response.ok) throw new Error(response.status);
+    const data = await response.json();
+    $("answer").replaceChildren();
+    if (data.answer) render(data.answer, $("answer"));
+    else $("answer").append(el("p", "The answer writer is not available right now. These are the best matching sections.", { className: "note" }));
+    if (data.sources.length) $("sources").append(el("h2", "Sources"));
+    data.sources.forEach((s, i) => {
+      const box = el("details", "", { id: "source-" + s.number, open: !data.answer && i === 0 });
+      const name = s.heading === s.title ? s.title : `${s.title}: ${s.heading}`;
+      box.append(el("summary", `[${s.number}] ${name.replace(/[`*]/g, "")}`));
+      render(s.text, box);
+      box.append(el("a", "Open this page in the docs", { href: s.url, target: "_blank", rel: "noopener" }));
+      $("sources").append(box);
+    });
+  } catch {
+    $("answer").replaceChildren(el("p", "Could not reach the server. Wait a few seconds and ask again."));
+  }
+  $("send").disabled = false;
+}
+$("form").onsubmit = e => { e.preventDefault(); ask($("question").value.trim()); };
+EXAMPLES.forEach(q => $("examples").append(el("button", q, { type: "button", onclick: () => ask(q) })));
+</script>
+</body>
+</html>
